@@ -1,0 +1,235 @@
+# 대학 공통 입학연도별 교양필수 (신입학 내국인 기준)
+# source: graduation/입학연도별_교양필수_이수기준.pdf
+#         graduation/학번별_균형교양_이수조건.pdf (균형교양 6학점과 면제 대상)
+#
+# courses = [[이름, 학점, 권장 학년(생략 가능)], ...]
+# 과목은 이름(courses)이나 성적표의 과목영역(areas)으로 찾는다.
+# rule: all       courses를 모두 이수
+#       credits   해당 과목의 학점 합
+#       language  한 언어로 학점 충족
+#       balanced  균형교양 (계열 분배)
+# only / except: 이 항목을 적용하거나 뺄 계열, 단과대학
+
+[balanced_divisions]
+"인문사회계열" = ["문학과철학", "사회와역사"]
+"자연공학계열" = ["자연과수리", "과학과기술"]
+"예체능계열" = ["예술과문화"]
+
+# ============================================================
+[[cohorts]]
+years = [2020, 2021]
+
+[[cohorts.items]]
+name = "건학이념 및 인성"
+rule = "all"
+credits = 5
+courses = [["가톨릭사상", 2], ["참삶의길", 2], ["인성캠프", 1]]
+
+[[cohorts.items]]
+name = "독서와토론"
+rule = "all"
+credits = 2
+courses = [["독서와토론", 2]]
+
+[[cohorts.items]]
+name = "외국어"
+rule = "language"
+credits = 4
+areas = ["외국어"]
+courses = [
+    ["실용영어Ⅰ(말하기)", 1, 1], ["실용영어Ⅰ(회화)", 1, 1], ["실용영어Ⅱ(말하기)", 1, 1], ["실용영어Ⅱ(회화)", 1, 1],
+    ["실용중국어Ⅰ", 2, 1], ["실용중국어Ⅱ", 2, 1], ["실용일본어Ⅰ", 2, 1], ["실용일본어Ⅱ", 2, 1],
+    ["실용러시아어Ⅰ", 2, 1], ["실용러시아어Ⅱ", 2, 1], ["실용스페인어Ⅰ", 2, 1], ["실용스페인어Ⅱ", 2, 1],
+]
+
+[[cohorts.items]]
+name = "소프트웨어 공통필수"
+rule = "all"
+credits = 2
+courses = [["인공지능시대의컴퓨팅적사고", 2]]
+
+[[cohorts.items]]
+name = "소프트웨어 계열필수"
+rule = "credits"
+credits = 2
+only = ["자연공학계열"]
+areas = ["계열필수", "실생활과코딩"]
+courses = [["R프로그래밍기초", 2], ["C프로그래밍기초", 2], ["파이썬프로그래밍기초", 2], ["AI활용앱프로그래밍", 2]]
+
+[[cohorts.items]]
+name = "소프트웨어 학과선정"
+rule = "credits"
+credits = 2
+except = ["사범계열"]
+areas = ["학과선정", "AI활용문제해결"]
+courses = [["AI활용창의적문제해결", 2]]
+
+[[cohorts.items]]
+name = "소프트웨어 학과선정"
+rule = "credits"
+credits = 2
+only = ["사범계열"]
+areas = ["학과선정", "AI활용문제해결"]
+courses = [["AI시대의디지털교육", 2]]
+
+[[cohorts.items]]
+name = "균형교양"
+rule = "balanced"
+credits = 6
+except = ["신학대학", "신학부", "의학과", "유스티노자유대학"]
+other_areas = 2
+note = "전과했다면 처음 입학한 학과의 계열로 계산해야 합니다."
+
+[[cohorts.items]]
+name = "진로능력"
+rule = "all"
+credits = 2
+only = ["사범계열"]
+courses = [["교사의인성과윤리", 2, 2]]
+
+# ============================================================
+[[cohorts]]
+years = [2022, 2023, 2024]
+
+[[cohorts.items]]
+name = "건학이념 및 인성"
+rule = "all"
+credits = 5
+courses = [["가톨릭사상", 2], ["참삶의길", 2], ["인성캠프", 1]]
+
+[[cohorts.items]]
+name = "글쓰기와말하기·독서와토론"
+rule = "all"
+credits = 4
+except = ["간호대학"]
+courses = [["글쓰기와말하기", 2], ["독서와토론", 2]]
+
+[[cohorts.items]]
+name = "외국어"
+rule = "language"
+credits = 4
+areas = ["외국어"]
+courses = [
+    ["실용영어Ⅰ(말하기)", 1, 1], ["실용영어Ⅰ(회화)", 1, 1], ["실용영어Ⅱ(말하기)", 1, 1], ["실용영어Ⅱ(회화)", 1, 1],
+    ["실용중국어Ⅰ", 2, 1], ["실용중국어Ⅱ", 2, 1], ["실용일본어Ⅰ", 2, 1], ["실용일본어Ⅱ", 2, 1],
+    ["실용러시아어Ⅰ", 2, 1], ["실용러시아어Ⅱ", 2, 1], ["실용스페인어Ⅰ", 2, 1], ["실용스페인어Ⅱ", 2, 1],
+]
+
+[[cohorts.items]]
+name = "AI·SW 공통필수"
+rule = "all"
+credits = 2
+courses = [["인공지능시대의컴퓨팅적사고", 2]]
+
+[[cohorts.items]]
+name = "AI·SW 계열필수"
+rule = "credits"
+credits = 2
+only = ["자연공학계열"]
+areas = ["계열필수", "실생활과코딩"]
+courses = [["R프로그래밍기초", 2], ["C프로그래밍기초", 2], ["파이썬프로그래밍기초", 2], ["AI활용앱프로그래밍", 2]]
+
+[[cohorts.items]]
+name = "AI·SW 학과선정"
+rule = "credits"
+credits = 2
+except = ["사범계열"]
+areas = ["학과선정", "AI활용문제해결"]
+courses = [["AI활용창의적문제해결", 2]]
+
+[[cohorts.items]]
+name = "AI·SW 학과선정"
+rule = "credits"
+credits = 2
+only = ["사범계열"]
+areas = ["학과선정", "AI활용문제해결"]
+courses = [["AI시대의디지털교육", 2]]
+
+[[cohorts.items]]
+name = "균형교양"
+rule = "balanced"
+credits = 6
+except = ["신학대학", "신학부", "의학과", "유스티노자유대학"]
+each_division = true
+own_keyword = "이해와탐구"
+note = "전과했다면 처음 입학한 학과의 계열로 계산해야 합니다."
+
+[[cohorts.items]]
+name = "진로능력"
+rule = "all"
+credits = 2
+only = ["사범계열"]
+courses = [["교사의인성과윤리", 2, 2]]
+
+# ============================================================
+[[cohorts]]
+years = [2025, 2026]
+
+[[cohorts.items]]
+name = "건학이념 및 인성"
+rule = "all"
+credits = 5
+courses = [["참삶의길Ⅰ", 2], ["참삶의길Ⅱ", 2, 2], ["인성캠프", 1]]
+
+[[cohorts.items]]
+name = "독서와토론"
+rule = "all"
+credits = 2
+except = ["간호대학"]
+courses = [["독서와토론", 2]]
+
+[[cohorts.items]]
+name = "외국어"
+rule = "language"
+credits = 4
+areas = ["외국어"]
+courses = [
+    ["실용영어Ⅰ(말하기)", 1, 1], ["실용영어Ⅰ(회화)", 1, 1], ["실용영어Ⅱ(말하기)", 1, 1], ["실용영어Ⅱ(회화)", 1, 1],
+    ["실용중국어Ⅰ", 2, 1], ["실용중국어Ⅱ", 2, 1], ["실용일본어Ⅰ", 2, 1], ["실용일본어Ⅱ", 2, 1],
+    ["실용러시아어Ⅰ", 2, 1], ["실용러시아어Ⅱ", 2, 1], ["실용스페인어Ⅰ", 2, 1], ["실용스페인어Ⅱ", 2, 1],
+]
+
+[[cohorts.items]]
+name = "AI·SW 컴퓨팅적사고"
+rule = "all"
+credits = 2
+courses = [["인공지능시대의컴퓨팅적사고", 2]]
+
+[[cohorts.items]]
+name = "AI·SW 실생활과코딩"
+rule = "credits"
+credits = 2
+only = ["자연공학계열"]
+except = ["간호대학"]
+areas = ["계열필수", "실생활과코딩"]
+courses = [["R프로그래밍기초", 2], ["C프로그래밍기초", 2], ["파이썬프로그래밍기초", 2], ["AI활용앱프로그래밍", 2]]
+
+[[cohorts.items]]
+name = "AI·SW 실생활과코딩"
+rule = "credits"
+credits = 2
+only = ["사범계열"]
+areas = ["계열필수", "실생활과코딩"]
+courses = [["AI시대의디지털교육", 2]]
+
+[[cohorts.items]]
+name = "AI·SW 실생활과코딩"
+rule = "credits"
+credits = 2
+only = ["의학계열"]
+areas = ["계열필수", "실생활과코딩"]
+courses = [["인공지능과건강관리", 2]]
+
+[[cohorts.items]]
+name = "AI·SW 활용문제해결"
+rule = "credits"
+credits = 2
+areas = ["학과선정", "AI활용문제해결"]
+courses = [["AI활용창의적문제해결", 2]]
+
+[[cohorts.items]]
+name = "진로능력"
+rule = "all"
+credits = 2
+only = ["사범계열"]
+courses = [["교사의인성과윤리", 2, 2]]

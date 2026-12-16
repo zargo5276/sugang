@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>수강계획 도우미 기획 리포트</title>
+<meta name="claude:search" content="대학생 수강계획 프로그램의 기획 리포트. 유사 서비스 9곳의 화면 캡처와 비교표, 공통 UI 패턴, 차별점, 개발 단계, 미해결 과제를 네 단계로 나눠 읽는다. 노란 배경의 비교표로 시작하고 캡처를 눌러 크게 볼 수 있다. 시장 조사, 경쟁 분석, UX 벤치마킹, 로드맵 문서.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#15151a);--ink:light-dark(#17171c,#f2f1ec);--mute:light-dark(#585862,#b3b2bb);
+--sun:light-dark(#ffd43b,#4a3a00);--sunink:light-dark(#17171c,#fff3c4);
+--blue:light-dark(#3346d3,#a3b0ff);--bluebg:light-dark(#3346d3,#26307f);
+--red:light-dark(#cf2f1b,#ff8d7a);--panel:light-dark(#fff,#1f1f26);--line:light-dark(#d9d8d2,#3b3b45);
+--soft:light-dark(#f3f2ec,#1d1d23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.15;letter-spacing:-.02em;max-width:17em;text-wrap:balance}
+h2{font-size:clamp(27px,3.2vw,40px);line-height:1.2;letter-spacing:-.02em;max-width:20em;text-wrap:balance}
+h3{font-size:20px;line-height:1.35}
+p{max-width:44em}
+a{color:var(--blue)}
+img{display:block;max-width:100%}
+.step{font-weight:700;color:var(--blue);margin-bottom:8px}
+.lead{font-size:18px;margin-top:14px}
+.mute{color:var(--mute);font-size:14px}
+
+.sun{background:var(--sun);color:var(--sunink)}
+.sun .lead{margin-bottom:28px}
+.matrix{background:var(--panel);color:var(--ink);padding:clamp(12px,2vw,26px)}
+.matrix table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.matrix th{font-weight:700;text-align:left;font-size:15px;line-height:1.3;padding:5px 4px;vertical-align:bottom}
+.matrix thead th:first-child{width:25%}
+.matrix .grp th{font-weight:500;color:var(--mute);font-size:14px;padding-top:12px}
+.matrix td{height:36px;font-size:14px;text-align:center;padding:2px}
+.s2{background:var(--bluebg);color:#fff;font-weight:500}
+.s1{background:light-dark(#cfd5fb,#3c4480);color:var(--ink)}
+.s0{border:1px dashed var(--line);color:var(--mute)}
+.gap .s0.plan{border:2px solid var(--red);color:var(--red);font-weight:700}
+.us th,.us td{border-top:0}
+.us th{color:var(--red)}
+.foot{margin-top:12px}
+
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);max-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:13px 12px;font-weight:500;font-size:15px}
+nav a:hover{color:var(--blue)}
+
+.svc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,44px);padding-block:36px;border-top:1px solid var(--line);align-items:start}
+.svc:first-of-type{margin-top:32px}
+.shots{display:grid;gap:8px}
+.shots button{all:unset;box-sizing:border-box;cursor:zoom-in;background:var(--soft);border:1px solid var(--line);overflow:hidden;display:block}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.shots .main img{width:100%;max-height:430px;object-fit:contain;object-position:top}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin-top:8px}.thumbs p{margin-top:4px}
+.thumbs button{height:170px;width:100%}.thumbs img{width:100%;height:100%;object-fit:contain;object-position:center}
+.svc h3{font-size:24px}
+.svc dl{margin-top:14px;display:grid;gap:12px}
+dt{font-weight:700;font-size:14px;color:var(--mute)}
+.take dt{color:var(--blue)}.avoid dt{color:var(--red)}
+.svc .mute{margin-top:14px}
+
+.pats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:34px 26px;margin-top:34px}
+.sk{height:150px;background:light-dark(#e6e4da,#2b2b34);padding:16px;margin-bottom:12px;display:flex;gap:7px;overflow:hidden;color:var(--ink);font-size:13px;line-height:1.35}
+.sk i{display:block;background:light-dark(#c9c8c0,#4c4c57);height:8px}
+.sk .c{flex:1;display:flex;flex-direction:column;gap:7px}
+.sk .b{background:var(--bluebg);color:#fff;padding:4px 6px}.sk .o{border:1.5px dashed var(--blue);padding:3px 6px}.sk .r{border:1.5px solid var(--red);color:var(--red);padding:3px 6px}
+.sk .w{background:var(--panel);border:1px solid var(--line);padding:7px}
+.sk .g{flex:2;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:3px;background:var(--panel);padding:5px}
+.sk .g b{background:var(--bluebg)}.sk .g b.y{background:light-dark(#ffd43b,#b08b00)}
+.pats p{font-size:15px;margin-top:5px}
+.tag{display:inline-block;font-size:14px;font-weight:700;margin-top:8px}
+.tag.ok{color:var(--blue)}.tag.part{color:var(--red)}
+
+.blue{background:var(--bluebg);color:#fff}.blue .step,.blue .mute{color:#dfe3ff}
+.pos{font-size:clamp(21px,2.5vw,30px);line-height:1.45;font-weight:500;margin-top:22px;max-width:30em}
+.diff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;margin-top:38px}
+.diff>div{border-top:2px solid #fff;padding-top:14px}
+.diff p{margin-top:6px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:30px}
+.three li{margin-top:9px}.three ul{padding-left:1.1em;margin-top:4px}
+
+.ours{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.ours figcaption{margin-top:8px;font-size:15px}
+.road{margin-top:34px;display:grid;gap:4px}
+.road>div{display:grid;grid-template-columns:11em minmax(0,1fr) minmax(0,15em);gap:8px 28px;padding:22px;background:var(--soft)}
+.road>div.done{background:var(--bluebg);color:#fff}.road>div.now{background:var(--sun);color:var(--sunink)}
+.road strong{font-size:20px;display:block;line-height:1.3}
+.road ul{margin:0;padding-left:1.1em}
+.road .gate b{display:block;font-size:14px}
+
+table.iss{width:100%;border-collapse:collapse;margin-top:14px}
+.iss th{text-align:left;font-size:14px;color:var(--mute);padding:8px 14px 8px 0;border-bottom:2px solid var(--ink)}
+.iss td{vertical-align:top;padding:14px 14px 14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.iss td:first-child{font-weight:700;width:25%}.iss td:nth-child(2){width:38%}
+.grp3{margin-top:38px}
+.hot{color:var(--red)}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:28px}
+.next p{margin-top:6px}
+.qs{columns:2;column-gap:48px;margin-top:14px;padding-left:1.2em}.qs li{break-inside:avoid;margin-bottom:9px}
+
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);max-width:min(1200px,94vw);max-height:94vh}
+dialog::backdrop{background:#000b}
+dialog img{max-height:80vh;width:auto;margin:auto}
+dialog div{display:flex;gap:12px;align-items:center;padding:10px 14px}
+dialog p{flex:1;font-size:15px}
+dialog button{font:inherit;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+
+@media(max-width:820px){.svc,.diff,.three,.ours,.next{grid-template-columns:minmax(0,1fr)}.road>div{grid-template-columns:minmax(0,1fr)}.qs{columns:1}}
+@media(max-width:600px){.matrix{margin-inline:-8px}.matrix table{border-spacing:2px}.matrix th,.matrix td,.matrix .grp th{font-size:13px}.matrix th{padding-inline:2px}.thumbs button{height:105px}
+.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.iss td,.iss td:first-child,.iss td:nth-child(2){display:block;border:0;padding:3px 0;width:auto}}
+</style>
+</head>
+<body>
+
+<header class="band sun"><div class="in">
+<h1>국내 서비스에서 졸업까지의 학기 계획은 보이지 않았습니다</h1>
+<p class="lead">유사 서비스 9곳을 비교했습니다. 시간표와 졸업요건 검사는 이미 여럿이 합니다. 우리는 “남은 과목을 어느 학기에 들을지”에 집중하는 것이 좋습니다.</p>
+<div class="matrix">
+<table id="matrix"><thead><tr><th scope="col">서비스</th><th scope="col">이수 과목</th><th scope="col">졸업요건</th><th scope="col">여러 학기 계획</th><th scope="col">시간표</th></tr></thead><tbody></tbody></table>
+<p class="mute foot">“확인”은 제품 화면이나 공식 이미지로 확인한 것, “일부”는 소개문·페이지 코드로만 확인했거나 기능 일부만 있는 것입니다. “미확인”은 공개 화면에서 볼 수 없었다는 뜻이며, 기능이 없다는 뜻은 아닙니다. 조사일 2026-12-16.</p>
+</div>
+</div></header>
+
+<nav aria-label="단계"><div class="in">
+<a href="#discover">1단계 발견</a><a href="#patterns">2단계 정의: 공통 패턴</a><a href="#difference">2단계 정의: 차별점</a><a href="#roadmap">3단계 개발</a><a href="#open">4단계 검증: 미해결</a><a href="#next">다음 할 일</a>
+</div></nav>
+
+<main>
+<section class="band" id="discover"><div class="in">
+<p class="step">1단계 · 발견</p>
+<h2>다른 서비스는 이렇게 생겼습니다</h2>
+<p class="lead">캡처를 누르면 크게 볼 수 있습니다. 서비스마다 가져올 점과 피할 점을 하나씩 뽑았고, 이 판단은 조사 내용을 바탕으로 한 의견입니다.</p>
+<div id="services"></div>
+</div></section>
+
+<section class="band" id="patterns" style="background:var(--soft)"><div class="in">
+<p class="step">2단계 · 정의</p>
+<h2>학생이 이미 익숙한 화면 구조 여덟 가지</h2>
+<p class="lead">여러 서비스에 반복되는 구조는 새로 발명하지 않는 편이 배우기 쉽습니다. 우리 앱이 어디까지 따르고 있는지도 표시했습니다.</p>
+<div class="pats" id="pats"></div>
+</div></section>
+
+<section class="band blue" id="difference"><div class="in">
+<p class="step">2단계 · 정의</p>
+<h2>차별점은 ‘시간표’보다 ‘졸업까지의 순서’에 있습니다</h2>
+<p class="pos">졸업까지 무엇이 남았는지 헷갈리는 우리 학교 재학생에게, 남은 과목을 졸업 학기까지 배치하고 졸업요건이 채워지는지 바로 보여주는 도우미.</p>
+<div class="diff">
+<div><h3>한 학기가 아니라 졸업까지</h3><p>학교 AI 시간표의 공개 코드에는 2026년 2학기 한 학기만 보였습니다. 우리 앱은 최대 8학기까지 배치합니다.</p></div>
+<div><h3>계획을 바꾸면 졸업요건도 바뀜</h3><p>해외의 Stellic과 CourseRoad에서 핵심인 연결입니다. 조사한 국내 서비스의 공개 화면에서는 찾지 못했습니다.</p></div>
+<div><h3>포털 비밀번호를 받지 않음</h3><p>SMUNITY와 올클의 졸업요건 검사는 학교 포털 계정이 필요합니다. 우리 앱은 성적표를 붙여넣고, 기록을 사용자 PC에만 저장합니다.</p></div>
+<div><h3>전공을 바꿔 보는 비교</h3><p>복수전공, 부전공, 전과를 하면 남은 학점과 졸업 학기가 어떻게 달라지는지 바로 계산합니다. 모든 학과의 자료가 있어야 할 수 있는 일입니다.</p></div>
+<div><h3>모르는 기준은 모른다고 표시</h3><p>학교 자료끼리 다르거나 확인되지 않은 기준은 화면에서 알립니다. 학번별 기준의 출처도 함께 관리합니다.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>모든 곳에서 이기려 하지 않아도 됩니다</h2>
+<div class="three">
+<div><h3>우리가 앞설 곳</h3><ul><li>2020~2026학번별 기준 적용</li><li>복수·부전공·융합전공까지 포함한 장기 계획</li><li>남은 요건을 다음 학기 과목으로 바꿔 주는 일</li></ul></div>
+<div><h3>따라가야 할 곳</h3><ul><li>정규학기 시간표 자료. 학교 AI 시간표는 이미 학교 자료와 연결되어 있습니다.</li><li>휴대폰 사용. 에브리타임은 앱이고 나머지는 모두 웹인데, 우리는 PC 설치형입니다.</li><li>성적 자동 입력의 편리함</li></ul></div>
+<div><h3>하지 않을 곳</h3><ul><li>강의평과 커뮤니티. 에브리타임의 영역입니다.</li><li>한 학기 시간표 자동 추천. 학교 서비스와 가장 많이 겹칩니다.</li><li>포털 자동 수집. 세종대의 Please Graduate는 이 방식으로 IP가 차단되어 엑셀 업로드로 바꿨습니다.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="roadmap" style="border-top:1px solid var(--line)"><div class="in">
+<p class="step">3단계 · 개발</p>
+<h2>첫 피드백을 반영했고, 이제 여러 학과 학생으로 확인할 차례입니다</h2>
+<div class="ours">
+<figure class="shots"><button data-src="ours-home.png" data-cap="우리 앱: 홈 (가상 데이터)"><img src="screenshots/ours-home.png" alt="남은 학점과 할 일을 보여주는 우리 앱의 홈 화면"></button><figcaption>홈. 졸업까지 남은 학점과 지금 할 일부터 보여줍니다.</figcaption></figure>
+<figure class="shots"><button data-src="ours-graduation.png" data-cap="우리 앱: 졸업요건 (가상 데이터)"><img src="screenshots/ours-graduation.png" alt="요건별 설명과 과목을 보여주는 화면"></button><figcaption>졸업요건. 설명을 읽고 부족한 과목을 바로 담습니다.</figcaption></figure>
+<figure class="shots"><button data-src="ours-plan.png" data-cap="우리 앱: 수강 계획 (가상 데이터)"><img src="screenshots/ours-plan.png" alt="학기별로 과목이 배치된 수강 계획 화면"></button><figcaption>수강 계획. 과목을 끌어서 학기에 놓습니다.</figcaption></figure>
+<figure class="shots"><button data-src="ours-whatif.png" data-cap="우리 앱: 전공 바꿔보기 (가상 데이터)"><img src="screenshots/ours-whatif.png" alt="복수전공을 했을 때와 지금을 비교하는 화면"></button><figcaption>전공 바꿔보기. 복수전공이나 전과의 결과를 미리 비교합니다.</figcaption></figure>
+</div>
+<div class="road">
+<div class="done"><div><strong>시제품</strong>완료</div><ul><li>컴퓨터공학전공 2020~2026학번 졸업요건</li><li>성적표 가져오기, 학기별 자동 배치, 시간표 겹침 확인</li></ul><div class="gate"><b>확인한 것</b>학생 1명의 실제 성적표에서 학점과 평점이 학교 기록과 일치</div></div>
+<div class="done"><div><strong>화면 연결</strong>완료</div><ul><li>졸업요건에서 부족한 과목을 원하는 학기에 바로 추가</li><li>계획한 과목을 학기별 시간표로 넘겨 분반만 고르기</li><li>계획을 여러 개 만들어 비교 (예: 복수전공을 할 때와 안 할 때)</li><li>처음 쓰는 학생을 위한 안내와 나눠 줄 실행 파일</li></ul><div class="gate"><b>아직 확인하지 못한 것</b>처음 쓰는 학생이 성적 입력부터 시간표까지 10분 안에 마치는지</div></div>
+<div class="done"><div><strong>첫 피드백 반영</strong>완료</div><ul><li>컴퓨터공학전공에서 편람에 실린 모든 학과로 확대</li><li>홈, 끌어서 옮기기, 되돌리기, 예시로 둘러보기</li><li>복수전공·부전공·전과 비교, 상담용 PDF</li></ul><div class="gate"><b>확인한 것</b>학과마다 전공필수 합계를 편람과 대조해 차이 0건</div></div>
+<div class="now"><div><strong>학생 검증</strong>지금</div><ul><li>서로 다른 학과 학생 5명이 설명 없이 써 보기</li><li>e-Advisor에서 복사한 표를 그대로 붙여넣어 보기</li><li>정규학기 시간표 파일 확보</li></ul><div class="gate"><b>넘어가는 기준 (제안)</b>5명 중 4명이 도움 없이 남은 과목을 찾고 10분 안에 다음 학기 시간표까지 완료. 졸업요건 오판정 없음</div></div>
+<div><div><strong>배포</strong>다음</div><ul><li>편람에 기준 학점이 없는 학과를 학과 사무실에서 확인</li><li>웹으로 옮길지 결정. 계산 부분은 화면과 나뉘어 있어 다시 쓸 수 있습니다.</li></ul><div class="gate"><b>넘어가는 기준 (제안)</b>전공마다 실제 학생 2명의 성적표로 판정을 대조</div></div>
+<div><div><strong>운영</strong>이후</div><ul><li>학기마다 교육과정과 시간표 갱신, 오류 신고 받기</li><li>학과나 학교와 자료 제공 협의</li></ul><div class="gate"><b>유지 기준 (제안)</b>수강신청 전에 새 학기 자료 반영 완료</div></div>
+</div>
+<p class="mute foot">순서와 기준은 제안입니다. 만들 사람의 수와 일정이 정해지지 않아 기간은 적지 않았습니다.</p>
+</div></section>
+
+<section class="band" id="open" style="background:var(--soft)"><div class="in">
+<p class="step">4단계 · 검증</p>
+<h2>아직 풀지 못한 것들</h2>
+<p class="lead"><span class="hot">빨간 항목</span>은 잘못되면 학생의 졸업 판단이나 서비스 방향에 바로 영향을 줍니다. 먼저 확인하세요.</p>
+<div id="issues"></div>
+</div></section>
+
+<section class="band sun" id="next"><div class="in">
+<h2>이번 주에 할 세 가지</h2>
+<div class="next">
+<div><h3>학과에 세 가지 묻기</h3><p>DGM 혁신인재를 이수할 때 주전공 최소학점, 균형교양 4학점과 6학점 중 맞는 기준, 복수전공 때 주전공 39학점과 42학점 중 맞는 기준.</p></div>
+<div><h3>학교 AI 시간표 직접 써 보기</h3><p>재학생 계정으로 들어가 여러 학기 계획이 있는지 확인합니다. 있다면 차별점을 다시 정해야 합니다.</p></div>
+<div><h3>친구 5명에게 보여주기</h3><p>화면을 설명하지 말고 “졸업까지 뭐가 남았는지 찾아봐”라고만 부탁한 뒤 막히는 곳을 적습니다.</p></div>
+</div>
+<h3 style="margin-top:38px">인터뷰에서 물어볼 질문</h3>
+<ol class="qs">
+<li>최근 수강신청 때 무엇을 보고 과목을 정했나요?</li>
+<li>졸업요건은 언제, 어디서 마지막으로 확인했나요?</li>
+<li>필수 과목을 놓치거나 늦게 안 적이 있나요? 그때 어떻게 해결했나요?</li>
+<li>학교 AI 시간표를 써 봤나요? 다시 쓸 생각이 있나요?</li>
+<li>성적표를 붙여넣는 것과 포털 로그인 중 어느 쪽이 더 편하고 믿을 만한가요?</li>
+<li>이런 도구를 PC와 휴대폰 중 어디에서 쓰고 싶나요?</li>
+</ol>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+<h3>참고한 기획 형식과 자료</h3>
+<p style="margin-top:8px">전체 흐름은 영국 디자인 카운슬의 더블 다이아몬드(발견·정의·개발·전달)를 바탕으로 하되, 마지막은 ‘검증’으로 바꿨습니다. 차별점 문장은 포지셔닝 문장, 개발 순서는 지금·다음·나중(Now-Next-Later) 로드맵 형식을 참고했습니다.</p>
+<p class="mute" style="margin-top:12px">캡처는 각 서비스와 대학의 저작물이며 팀 내부 참고용입니다. 공개 발표나 공개 저장소에는 쓰지 마세요. 각 캡처의 출처는 서비스 설명 아래에 있습니다. Coursicle과 SNUTT는 사이트가 열리는 것만 확인해 비교에서 뺐습니다.</p>
+</div></footer>
+
+<dialog id="view" aria-label="캡처 크게 보기"><div><p></p><button type="button">닫기</button></div><img alt=""></dialog>
+
+<script>{
+const W=['미확인','일부','확인'];
+const M=[['국내',['학교 AI 시간표',1,1,0,1],['에브리타임',1,1,0,2],['올클 (세종대)',0,1,0,2],['졸업을 부탁해 (명지대)',2,2,0,2],['SMUNITY (상명대)',1,1,0,0]],
+['해외',['Stellic',2,2,2,1],['Degree Works',2,2,2,0],['CourseRoad, Hydrant',2,2,2,2],['Berkeleytime',0,1,1,1]],
+['우리',['수강계획 도우미 (컴공)',2,2,2,2]]];
+document.querySelector('#matrix tbody').innerHTML=M.map(([g,...r],i)=>`<tr class="grp"><th colspan="5" scope="rowgroup">${g}</th></tr>`+r.map(([n,...v])=>`<tr class="${['gap','','us'][i]}"><th scope="row">${n}</th>${v.map((x,k)=>`<td class="s${x}${k==2?' plan':''}">${W[x]}</td>`).join('')}</tr>`).join('')).join('');
+
+const S=[
+{n:'대구가톨릭대 AI 시간표 추천',w:'우리 학교 · 웹 · 시범 운영',see:'로그인 안내만 공개되어 있습니다. 페이지 코드에는 추천 조건, 추천안 3종, 졸업인증 확인, 채팅 편집이 들어 있습니다.',take:'부족한 요건에서 해당 과목을 바로 시간표에 추가하는 흐름',avoid:'한 페이지에 기능을 모두 쌓는 구성. 실제 화면은 확인하지 못했습니다.',u:['https://dcuai.cu.ac.kr/timetable/'],p:[['dcu-ai-timetable-login','로그인 안내']]},
+{n:'에브리타임',w:'국내 대학생 · 앱',see:'과목마다 색이 다른 주간 시간표 아래에 평균 학점과 취득 학점이 붙어 있습니다.',take:'과목명과 강의실만 남긴 시간표 블록',avoid:'학점 합계만 보여주는 것. 어떤 필수 과목이 빠졌는지 알 수 없습니다.',u:['https://apps.apple.com/kr/app/id642416310'],p:[['everytime-timetable','시간표와 학점 계산기 (스토어 공식 이미지)'],['everytime-appstore','App Store 페이지']]},
+{n:'올클 ALLCLL',w:'세종대 · 웹',see:'왼쪽에 시간표, 오른쪽에 과목 검색이 있습니다. 졸업요건 검사는 로그인부터 결과까지 4단계로 안내합니다.',take:'시간표와 검색을 나란히 두는 배치',avoid:'졸업요건과 시간표가 다른 메뉴로 떨어진 구조',u:['https://allcll.kr/timetable'],p:[['allcll-timetable','시간표와 과목 검색'],['allcll-timetable-create','시간표 만들기'],['allcll-wishes','관심과목 분석'],['allcll-graduation-step1','졸업요건 검사 1단계']]},
+{n:'졸업을 부탁해',w:'명지대 · 웹',see:'“졸업필요학점보다 60학점이 부족합니다”라는 문장으로 시작하고, 영역별로 충족률과 과목을 보여줍니다.',take:'결론을 문장으로 먼저 말하는 첫 화면',avoid:'영역마다 큰 원형 그래프. 요건이 많으면 화면이 길어집니다.',u:['https://mju-graduate.com','https://github.com/Myongji-Graduate/myongji-graduate-next'],p:[['mju-graduate-result','검사 결과 (개인정보 가림, 이전 버전일 수 있음)'],['mju-graduate-category-detail','영역별 과목'],['mju-graduate-courses','이수 과목'],['mju-graduate-timetable-tutorial','시간표 생성 안내'],['mju-graduate-required-courses','필수 과목 조회']]},
+{n:'SMUNITY',w:'상명대 · 웹',see:'첫 화면과 안내만 공개되어 있습니다. 2017학번부터 검사할 수 있고, 어느 학기 교육과정을 기준으로 하는지 밝힙니다.',take:'적용 학번과 기준 시점을 먼저 알리는 안내',avoid:'이수 과목을 갱신하려고 포털 비밀번호를 받는 방식',u:['https://smunity.co.kr'],p:[['smunity-home','첫 화면'],['smunity-guide','이용 안내']]},
+{n:'Stellic',w:'해외 대학 도입형 · 웹',see:'왼쪽에는 학기별 계획, 오른쪽에는 졸업요건이 있습니다. 계획한 과목은 요건 옆에 예정 학기가 표시됩니다.',take:'계획과 요건을 한 화면에 나란히 두기. 우리 앱이 가장 참고할 구조입니다.',avoid:'상태 표시와 제약 조건이 너무 많아 처음에 복잡한 점',u:['https://registrar.unl.edu/stellic-advisor-resources/degree-planner-advisor-view'],p:[['stellic-planner','학기 계획과 요건 (대학 안내의 교직원용 화면)'],['stellic-audit-planned','예정 학기가 표시된 요건']]},
+{n:'Degree Works',w:'해외 대학 도입형 · 웹',see:'요건 진행률과 학점 진행률을 따로 보여줍니다. 완료, 진행 중, 미완료를 기호로 구분합니다.',take:'전공을 바꿔 가정해 보는 What-If 기능',avoid:'“attribute = US” 같은 내부 규칙을 학생에게 그대로 보여주는 것',u:['https://www.montana.edu/degreeworks/students_pages/introdegreeworks_students.html'],p:[['degreeworks-worksheet','졸업요건 검사표 (예시 학생)'],['degreeworks-future-course','계획 과목이 반영된 요건']]},
+{n:'CourseRoad와 Hydrant',w:'MIT · 웹',see:'CourseRoad는 과목을 고르면 학기마다 추가 가능, 개설 안 됨, 불확실을 색과 글로 알려줍니다. Hydrant는 겹치는 수업도 나란히 보여줍니다.',take:'과목을 넣기 전에 가능한 학기를 알려주는 방식',avoid:'계획과 시간표가 서로 다른 서비스로 나뉜 점',u:['https://courseroad.mit.edu','https://hydrant.mit.edu'],p:[['courseroad-add-course','넣을 수 있는 학기 표시'],['courseroad-plan','과목을 넣은 뒤'],['hydrant-timetable','Hydrant 시간표']]},
+{n:'Berkeleytime',w:'UC 버클리 · 웹',see:'왼쪽 필터로 요건, 학년, 학점, 시간을 걸러 과목을 찾습니다. 4년 계획은 로그인해야 볼 수 있습니다.',take:'졸업요건으로 과목을 거르는 필터',avoid:'창이 좁으면 답답해지는 세 칸 구조',u:['https://berkeleytime.com/catalog'],p:[['berkeleytime-catalog','과목 검색'],['berkeleytime-gradtrak-login','4년 계획 소개']]}];
+const btn=([f,c],k,n)=>`<button type="button" class="${k?'':'main'}" data-src="${f}.png" data-cap="${n}: ${c}"><img src="screenshots/${f}.png" alt="${n} ${c}"${k?' loading="lazy"':''}></button>`;
+document.querySelector('#services').innerHTML=S.map(s=>`<article class="svc"><div class="shots">${btn(s.p[0],0,s.n)}<p class="mute">${s.p[0][1]}</p>${s.p.length>1?`<div class="thumbs">${s.p.slice(1).map(p=>`<div>${btn(p,1,s.n)}<p class="mute">${p[1]}</p></div>`).join('')}</div>`:''}</div><div><h3>${s.n}</h3><p class="mute" style="margin-top:2px">${s.w}</p><dl><div><dt>화면 구조</dt><dd>${s.see}</dd></div><div class="take"><dt>가져올 점</dt><dd>${s.take}</dd></div><div class="avoid"><dt>피할 점</dt><dd>${s.avoid}</dd></div></dl><p class="mute">출처: ${s.u.map(u=>`<a href="${u}">${new URL(u).hostname}</a>`).join(', ')}</p></div></article>`).join('');
+
+const bar=w=>`<i style="width:${w}%"></i>`;
+const P=[
+['남은 양을 맨 위에 먼저',`<div class="c"><b style="font-size:17px">졸업까지 43학점</b><div style="background:var(--line)"><i style="width:62%;background:var(--bluebg);height:12px"></i></div>${bar(80)}${bar(65)}${bar(72)}</div>`,'졸업을 부탁해, Degree Works, 에브리타임',2,'졸업요건 첫 줄에 표시'],
+['이수·계획·부족을 구분',`<div class="c"><span class="b">✓ 이수함</span><span class="o">→ 계획함</span><span class="r">! 부족함</span></div>`,'Stellic, Degree Works',2,'글과 기호를 함께 사용'],
+['요건에서 과목으로 이어짐',`<div class="c"><span class="r">전공필수 2과목 부족</span>${bar(60)}${bar(45)}</div><b style="align-self:center;font-size:22px">→</b><div class="c"><span class="w">과목 A</span><span class="w">과목 B</span></div>`,'졸업을 부탁해, Stellic, Berkeleytime',2,'졸업요건에서 과목을 골라 원하는 학기에 추가'],
+['학기를 칸이나 줄로 나열',`${['1학기','2학기','1학기'].map((t,i)=>`<div class="c w"><b>${t}</b>${bar(90)}${bar(75)}${i<2?bar(85):''}</div>`).join('')}`,'Stellic, CourseRoad, Degree Works',2,'학기별 칸으로 표시'],
+['주간 시간표 옆에 과목 검색',`<div class="g"><b style="grid-area:1/1/3/2"></b><b class="y" style="grid-area:2/2/4/3"></b><b style="grid-area:1/3/3/4"></b><b class="y" style="grid-area:2/4/4/5"></b></div><div class="c"><span class="w">검색</span>${bar(90)}${bar(70)}${bar(80)}</div>`,'올클, Hydrant',2,'왼쪽 시간표, 오른쪽 검색'],
+['단계를 나눈 첫 시작',`<div class="c" style="justify-content:center"><div style="display:flex;gap:6px"><span class="b">1 정보</span><span class="o">2 성적표</span><span class="o">3 결과</span></div>${bar(85)}${bar(55)}</div>`,'올클, 졸업을 부탁해',2,'학번 → 학과 → 졸업 계획을 고르고, 홈에서 다음 할 일을 안내'],
+['목록에 없는 일정 직접 추가',`<div class="g"><b style="grid-area:1/1/3/2"></b><b class="y" style="grid-area:3/5/5/6"></b></div><div class="c"><span class="o">+ 일정 추가</span>${bar(70)}</div>`,'에브리타임, 올클',2,'시간표의 ‘직접 추가’'],
+['공식 판정이 아님을 알림',`<div class="c">${bar(90)}${bar(70)}<span class="w">2026-12-16 자료 기준.<br>최종 확인은 학과에서.</span></div>`,'CourseRoad, SMUNITY, 졸업을 부탁해',2,'확인한 날짜와 함께 안내']];
+document.querySelector('#pats').innerHTML=P.map(([t,s,e,k,d])=>`<article><div class="sk" aria-hidden="true">${s}</div><h3>${t}</h3><p>${e}</p><span class="tag ${k==2?'ok':'part'}">우리 앱: ${k==2?'반영':'일부 반영'}</span><p style="margin-top:0">${d}</p></article>`).join('');
+
+const I=[['졸업 기준',[
+[1,'DGM 혁신인재의 주전공 최소학점','융합전공 36학점은 정했습니다. 이때 주전공은 복수전공 기준인 42학점을 임시로 쓰고 있고, 36학점의 공식 문서도 아직 없습니다.','DGM 운영 부서와 학과 사무실에 문의'],
+[1,'학교 자료끼리 다른 기준','20~24학번 균형교양은 4학점과 6학점, 복수전공의 주전공은 39학점과 42학점으로 다릅니다. 지금은 높은 쪽을 씁니다.','학과 사무실 답변을 받아 확정'],
+[0,'DGM 융합인재(마이크로전공)','이수 기준이 없어 프로그램에서 고를 수 없습니다.','DGM 안내 자료 확보 후 추가'],
+[0,'편입생과 외국인 학생','기준이 달라 현재는 신입학 학생만 지원합니다.','대상에 넣을지 먼저 결정']]],
+['자료',[
+[1,'정규학기 수업시간표','공개된 겨울 계절학기 파일로만 시험했습니다. 정규학기 파일이 없으면 시간표 기능의 가치가 크게 떨어집니다.','재학생 계정으로 파일을 받을 수 있는지 확인'],
+[0,'선수과목 표','공개 자료에서 찾지 못해 자동 배치는 권장 학년과 개설 학기만 봅니다.','학과에 자료 요청'],
+[0,'성적표 붙여넣기','CSV 파일로는 확인했지만 e-Advisor 화면에서 직접 복사한 표는 시험하지 못했습니다.','학생 검증 첫날에 시험'],
+[0,'일부 학과의 기준','편람에 졸업학점이 없는 학과가 있고, 몇몇 학과는 교양 계열을 단과대학으로 추정했습니다. 컴퓨터공학전공 말고는 실제 성적표로 확인하지 못했습니다.','학과마다 학생 1명의 성적표로 대조']]],
+['시장과 제품',[
+[1,'학교 AI 시간표의 실제 범위','로그인 뒤 화면을 보지 못했습니다. 여러 학기 계획이 이미 있다면 핵심 차별점이 약해집니다.','재학생 계정으로 확인'],
+[1,'PC 설치형으로 계속할지','설치가 필요하고 휴대폰에서 쓸 수 없습니다. 많은 학생이 쓰게 하려는 목표와 어긋날 수 있습니다.','학생 검증에서 사용 기기를 물은 뒤 웹 전환 결정'],
+[0,'실제 수요','학생 인터뷰를 아직 하지 않았습니다. 졸업까지의 계획이 필요하다는 것은 가설입니다.','5명 인터뷰'],
+[0,'학기마다 누가 갱신할지','교육과정과 시간표가 바뀌면 판정이 틀려집니다.','담당자와 갱신 시점 정하기']]]];
+document.querySelector('#issues').innerHTML=I.map(([g,r])=>`<h3 class="grp3">${g}</h3><table class="iss stack"><thead><tr><th>과제</th><th>현재 상황</th><th>푸는 방법</th></tr></thead><tbody>${r.map(([h,a,b,c])=>`<tr><td class="${h?'hot':''}">${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table>`).join('');
+
+const D=document.querySelector('#view');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');
+if(b){const m=D.querySelector('img');m.src='screenshots/'+b.dataset.src;m.alt=b.dataset.cap;D.querySelector('p').textContent=b.dataset.cap;D.showModal()}
+else if(e.target===D||e.target.closest('#view button'))D.close()});
+}</script>
+</body>
+</html>

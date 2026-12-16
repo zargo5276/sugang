@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+dist/
+*.db
+
+# 개인 이수내역은 커밋하지 않는다
+references/personal/*
+!references/personal/.gitkeep
+
+# 편람 원본은 scripts/import_handbook.py로 다시 받을 수 있다 (약 90MB)
+references/handbook/
