@@ -76,7 +76,7 @@ Python 3.13, PySide6, SQLite를 씁니다. 테스트는 `uv run pytest`로 실�
 |---|---|
 | `src/sugang/` | 프로그램 (`services` 계산, `storage` 저장, `ui` 화면) |
 | `data/` | 프로그램이 읽는 교육과정과 졸업 기준 |
-| [`references/`](references/README.md) | 학교 원본 자료와 출처 |
+| [`references/`](references/README.md) | 학교 자료의 출처 목록 |
 | [`docs/research/`](docs/research/유사서비스_조사.md) | 유사 서비스 조사와 기획 페이지 |
 | [`CLAUDE.md`](CLAUDE.md) | 개발 원칙, 데이터 구조, 새 학번 추가 방법 |
 

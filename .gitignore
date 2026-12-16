@@ -4,9 +4,13 @@ __pycache__/
 dist/
 *.db
 
-# 개인 이수내역은 커밋하지 않는다
+# 개인 이수내역과 학교 원본 자료는 커밋하지 않는다. 출처는 references/README.md에 있다
+references/*
+!references/README.md
+!references/personal/
 references/personal/*
 !references/personal/.gitkeep
 
-# 편람 원본은 scripts/import_handbook.py로 다시 받을 수 있다 (약 90MB)
-references/handbook/
+# 다른 서비스의 화면 캡처는 저작권이 있어 커밋하지 않는다
+docs/research/screenshots/*
+!docs/research/screenshots/ours-*.png

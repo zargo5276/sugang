@@ -24,8 +24,8 @@
 - 인터넷은 사용자가 '학교에서 자료 받기'를 눌렀을 때만 쓴다. 로그인이 필요 없는 학교 공지만 읽는다(`storage/school_site.py`).
 - 수강신청을 자동으로 하거나 돕는 기능은 만들지 않는다. 학교가 징계 대상이라고 공지했다.
 - 에브리타임은 robots.txt로 수집을 막고 있어 크롤링하지 않는다.
-- `references/personal/`은 git에서 제외된다. 이름, 학번, 성적을 코드, 테스트, 문서, 커밋에 넣지 않는다. 테스트에는 가상 데이터만 쓴다.
-- `docs/research/screenshots/`는 다른 서비스의 저작물이라 내부 참고용이다. 공개 저장소에 올리지 않는다.
+- `references/`의 원본 자료와 `references/personal/`은 git에서 제외된다(`references/README.md`만 올린다). 교직원 정보가 들어 있을 수 있다. 이름, 학번, 성적을 코드, 테스트, 문서, 커밋에 넣지 않는다. 테스트에는 가상 데이터만 쓴다.
+- `docs/research/screenshots/`는 다른 서비스의 저작물이라 git에서 제외한다. 우리 화면(`ours-*`)만 올린다. 이 저장소는 공개다.
 
 ## 명령
 
@@ -45,7 +45,6 @@ uv run python scripts/import_handbook.py   # 편람을 data/로 다시 변환 (-
   - `liberal_arts.toml`: 학번·계열별 교양필수. `only`/`except`로 대상 학과를 나눈다.
   - `rules.toml`: 이수 형태, 계열 구분, 졸업인증
   - `equivalents.csv`: 이름이 바뀐 과목
-  - `offerings/`: 수업시간표 엑셀 예시
 - `src/sugang/services/`: 계산(졸업요건, 계획, 시간표, 성적표 해석). Qt를 가져오지 않는다.
 - `src/sugang/storage/`: 파일과 SQLite
 - `src/sugang/ui/`: 화면. 탭은 `AppState`를 통해 기록을 바꾸고 `changed` 신호로 갱신한다.

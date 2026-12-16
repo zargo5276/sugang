@@ -8,7 +8,7 @@ import PyInstaller.__main__
 
 ROOT = Path(__file__).parents[1]
 NAME = "수강계획도우미"
-# references/와 시간표 예시는 넣지 않는다
+# 학교 원본 자료(references/)는 넣지 않는다
 DATA = {
     "data/courses": "data/courses", "data/majors.csv": "data", "data/rules.toml": "data",
     "data/liberal_arts.toml": "data", "data/equivalents.csv": "data",

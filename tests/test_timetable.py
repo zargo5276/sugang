@@ -5,7 +5,6 @@ from openpyxl import Workbook
 
 from sugang.models import Section, Slot
 from sugang.services.timetable import conflicts, parse_slots
-from sugang.storage.catalog import DATA_DIR
 from sugang.storage.offerings import TEMPLATE, read_offering, semester_in
 
 
@@ -37,15 +36,29 @@ def test_conflicts_only_when_times_overlap():
     assert conflicts(section("화 3A-4B"), [base]) == []
 
 
-def test_load_official_winter_timetable():
-    offering = read_offering(DATA_DIR / "offerings" / "2026-겨울.xlsx", "")
-    assert (offering.year, offering.term) == (2026, "겨울")
-    sections = offering.sections
-    assert len(sections) == 53
-    for s in sections:  # 원본에 함께 적힌 시각과 교시 계산이 같아야 한다
-        if s.slots:
-            start, end = s.slots[0].start, s.slots[0].end
-            assert f"({start // 60:02d}:{start % 60:02d}-{end // 60:02d}:{end % 60:02d})" in s.time_text
+def test_load_seasonal_timetable_layout(tmp_path: Path):
+    """학교 계절학기 시간표와 같은 모양: 안내문, 두 줄 머리글, 띄어 쓴 열 이름, 요일 없는 시간."""
+    book = Workbook()
+    for row in (
+        ["2030학년도 겨울계절학기 최종 수업시간표"],
+        ["* 수강인원은 변동될 수 있음"],
+        ["강의지원학과", None, "교과구분", "과목-분반", "과 목 명", "학점", "담당교수", None,
+         "개설시간 및 강의실"],
+        ["단 대", "학과(전공)", None, None, None, None, "임용번호", "교수명", None],
+        ["가상대학", "가상학과", "전선", "100001-01", "가상과목", "3", "0", "홍길동",
+         "2A-4B(10:00-13:00)(A1-101)"],
+        ["가상대학", "가상학과", "교선", "100002-02", "가상실습", 1, None, None, None],
+    ):
+        book.active.append(row)
+    path = tmp_path / "시간표.xlsx"
+    book.save(path)
+    offering = read_offering(path, "")
+    assert (offering.year, offering.term) == (2030, "겨울")
+    first, second = offering.sections
+    assert (first.code, first.section, first.category) == ("100001", "01", "전공선택")
+    assert (first.department, first.professor, first.credits) == ("가상학과", "홍길동", 3)
+    assert first.slots == tuple(Slot(day, 600, 780) for day in "월화수목금")
+    assert second.professor == "" and second.slots == ()
 
 
 def test_wrong_excel_is_rejected(tmp_path: Path):
